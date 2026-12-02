@@ -1,0 +1,22 @@
+services:
+  auroracoin-coind:
+    image: ghcr.io/arqop/auroracoin:v2022.06.1.0
+    platform: linux/amd64
+    restart: unless-stopped
+    stop_grace_period: 2m
+    cpus: 1.0
+    user: "10001:10001"
+    command: ["-datadir=/home/auroracoin/.auroracoin", "-conf=/home/auroracoin/.auroracoin/auroracoin.conf", "-daemon=0", "-printtoconsole"]
+    ports: ["12340:12340/tcp"]
+    volumes:
+      - type: bind
+        source: ./auroracoin-data
+        target: /home/auroracoin/.auroracoin
+        bind: {create_host_path: false}
+    healthcheck:
+      test: ["CMD", "auroracoin-cli", "-datadir=/home/auroracoin/.auroracoin", "-conf=/home/auroracoin/.auroracoin/auroracoin.conf", "-rpcconnect=127.0.0.1", "getblockcount"]
+      interval: 30s
+      timeout: 10s
+      retries: 6
+      start_period: 2m
+    logging: {driver: local}
