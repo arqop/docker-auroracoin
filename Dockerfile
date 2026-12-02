@@ -30,8 +30,12 @@ RUN echo 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/2
  && install -d -o 10001 -g 10001 /home/auroracoin/.auroracoin /usr/share/doc/auroracoin
 COPY --from=build /out/bin/ /usr/local/bin/
 COPY --from=build /tmp/source/COPYING /usr/share/doc/auroracoin/COPYING
-RUN ldd /usr/local/bin/auroracoind /usr/local/bin/auroracoin-cli > /tmp/ldd && ! grep -F 'not found' /tmp/ldd \
- && /usr/local/bin/auroracoind --version 2>&1 | grep -F "$AURORACOIN_VERSION" && rm /tmp/ldd
+RUN ldd /usr/local/bin/auroracoind > /tmp/daemon-ldd \
+ && ldd /usr/local/bin/auroracoin-cli > /tmp/cli-ldd \
+ && cat /tmp/daemon-ldd /tmp/cli-ldd \
+ && ! grep -F 'not found' /tmp/daemon-ldd /tmp/cli-ldd \
+ && /usr/local/bin/auroracoind --version 2>&1 | grep -F "$AURORACOIN_VERSION" \
+ && rm /tmp/daemon-ldd /tmp/cli-ldd
 WORKDIR /home/auroracoin
 USER 10001:10001
 VOLUME ["/home/auroracoin/.auroracoin"]
