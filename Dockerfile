@@ -18,7 +18,7 @@ RUN ./autogen.sh && ./configure --without-gui --disable-tests --disable-bench --
  && install -d /out/bin && install -m 0755 src/auroracoind src/auroracoin-cli /out/bin/
 FROM --platform=linux/amd64 debian:11.4-slim@sha256:f21a32253b030826c59cd71de36996e2fd6d820d47f40a6fc1b30d64db677837
 ARG SOURCE_COMMIT=293d5a013a8ff70f81853628e70ec3fc5a77bc0f
-ARG AURORACOIN_VERSION=2022.06.1.0-293d5a0
+ARG AURORACOIN_VERSION=2022.06.1.0-g293d5a013a8ff70f81853628e70ec3fc5a77bc0f
 LABEL org.opencontainers.image.title="Auroracoin daemon" org.opencontainers.image.source="https://github.com/arqop/docker-auroracoin" org.opencontainers.image.revision="$SOURCE_COMMIT" org.opencontainers.image.version="$AURORACOIN_VERSION"
 ENV DEBIAN_FRONTEND=noninteractive HOME=/home/auroracoin
 RUN echo 'deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/20220628T000000Z bullseye main' > /etc/apt/sources.list \
