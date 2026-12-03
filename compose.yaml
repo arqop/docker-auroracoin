@@ -1,5 +1,7 @@
 services:
   auroracoin-coind:
+    networks:
+      - auroracoin_rpc_backend
     image: ghcr.io/arqop/auroracoin:v2022.06.1.0
     platform: linux/amd64
     restart: unless-stopped
@@ -20,3 +22,11 @@ services:
       retries: 6
       start_period: 2m
     logging: {driver: local}
+
+networks:
+  auroracoin_rpc_backend:
+    driver: bridge
+    enable_ipv6: true
+    ipam:
+      config:
+        - subnet: "10.240.28.0/24"
