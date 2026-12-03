@@ -2,7 +2,7 @@ services:
   auroracoin-coind:
     networks:
       - auroracoin_rpc_backend
-    image: ghcr.io/arqop/auroracoin:v2022.06.1.0
+    image: ghcr.io/arqop/auroracoin:v2022.06.1.0-arqop1
     platform: linux/amd64
     restart: unless-stopped
     stop_grace_period: 2m
